@@ -6,6 +6,7 @@ from generator import generate
 from verify import verify_solution
 from backtracking import backtracking
 from divide_conquer import divide_conquer
+from greedy import greedy
 
 assert brute_force([2, 3, 4], [3, 4, 5], 5) == (7, [0, 1])
 assert generate(10, "easy", 7) == generate(10, "easy", 7)
@@ -60,3 +61,25 @@ for seed in range(100):
     result_dc = divide_conquer(weights, values, capacity)
 
     assert result_bf[0] == result_dc[0]
+
+
+# 5) Greedy algorithm tests
+
+# Simple example: Greedy selects items 0 and 1
+result = greedy([2, 3, 4], [3, 4, 5], 5)
+
+assert result[0] == 7
+assert verify_solution([2, 3, 4], [3, 4, 5], 5, *result)
+
+# Counterexample: Greedy is valid but not optimal
+weights = [10, 20, 30]
+values = [60, 100, 120]
+capacity = 50
+
+result = greedy(weights, values, capacity)
+
+assert result[0] == 160
+assert verify_solution(weights, values, capacity, *result)
+
+# Exact optimal value is 220
+assert brute_force(weights, values, capacity)[0] == 220
