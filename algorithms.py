@@ -2,8 +2,10 @@
 To add a new algorithm: create its file (dp.py, greedy.py ...) and register it here."""
 from brute_force import brute_force
 from backtracking import backtracking
+from divide_conquer import divide_conquer
 
 ALGORITHMS = {
     "brute_force": brute_force,
     "backtracking": backtracking,
+    "divide_conquer": divide_conquer,
 }

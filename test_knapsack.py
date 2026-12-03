@@ -5,6 +5,7 @@ from brute_force import brute_force, brute_force_naive
 from generator import generate
 from verify import verify_solution
 from backtracking import backtracking
+from divide_conquer import divide_conquer
 
 assert brute_force([2, 3, 4], [3, 4, 5], 5) == (7, [0, 1])
 assert generate(10, "easy", 7) == generate(10, "easy", 7)
@@ -31,3 +32,31 @@ W = 5
 result = backtracking(w, v, W)
 
 assert result == (7, [0, 1])
+
+# Test Divide and Conquer
+w = [2, 3, 4]
+v = [3, 4, 5]
+W = 5
+
+result = divide_conquer(w, v, W)
+
+assert result[0] == 7
+assert verify_solution(w, v, W, *result)
+
+
+import random
+from brute_force import brute_force
+from divide_conquer import divide_conquer
+
+for seed in range(100):
+    random.seed(seed)
+
+    n = random.randint(1, 12)
+    weights = [random.randint(1, 20) for _ in range(n)]
+    values = [random.randint(1, 30) for _ in range(n)]
+    capacity = random.randint(1, 50)
+
+    result_bf = brute_force(weights, values, capacity)
+    result_dc = divide_conquer(weights, values, capacity)
+
+    assert result_bf[0] == result_dc[0]
