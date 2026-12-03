@@ -7,6 +7,7 @@ from verify import verify_solution
 from backtracking import backtracking
 from divide_conquer import divide_conquer
 from greedy import greedy
+from dynamic_programming import dynamic_programming
 
 assert brute_force([2, 3, 4], [3, 4, 5], 5) == (7, [0, 1])
 assert generate(10, "easy", 7) == generate(10, "easy", 7)
@@ -82,4 +83,20 @@ assert result[0] == 160
 assert verify_solution(weights, values, capacity, *result)
 
 # Exact optimal value is 220
-assert brute_force(weights, values, capacity)[0] == 220
+assert brute_force(weights, values, capacity)[0] == 220# 6) Dynamic Programming tests
+
+# Simple example
+result = dynamic_programming([2, 3, 4], [3, 4, 5], 5)
+
+assert result[0] == 7
+assert verify_solution([2, 3, 4], [3, 4, 5], 5, *result)
+
+# Compare DP with Brute Force on random instances
+for seed in range(100):
+    w, v, W = generate(10, "easy", seed)
+
+    result_dp = dynamic_programming(w, v, W)
+    result_bf = brute_force(w, v, W)
+
+    assert result_dp[0] == result_bf[0]
+    assert verify_solution(w, v, W, *result_dp)

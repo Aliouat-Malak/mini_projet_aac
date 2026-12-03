@@ -4,10 +4,12 @@ from brute_force import brute_force
 from backtracking import backtracking
 from divide_conquer import divide_conquer
 from greedy import greedy
+from dynamic_programming import dynamic_programming
 
 ALGORITHMS = {
     "brute_force": brute_force,
     "backtracking": backtracking,
     "divide_conquer": divide_conquer,
     "greedy": greedy,
+    "dynamic_programming": dynamic_programming,
 }
