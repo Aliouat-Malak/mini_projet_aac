@@ -32,6 +32,9 @@ def _worker(conn, algo_name, weights, values, W, mem_limit_mb):
                 resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
             except (ValueError, OSError):
                 pass
+        if mem_limit_mb:                                 # read by dp_numpy
+            import os
+            os.environ["KNAPSACK_MEM_LIMIT_MB"] = str(mem_limit_mb)
         func = ALGORITHMS[algo_name]
 
         times = []
@@ -65,14 +68,36 @@ def run_with_timeout(algo_name, weights, values, W,
     p.start()
     send_end.close()
 
-    if recv_end.poll(time_limit):                # wait at most time_limit s
-        try:
-            res = recv_end.recv()
-        except EOFError:                         # child killed (out of memory)
-            res = {"status": "MEMOUT"}
-    else:
-        res = {"status": "TIMEOUT"}
-        p.terminate()                            # kill the child
+    # Wait at most time_limit s. Every 50 ms we also check the child's memory:
+    # 'resource' does not exist on Windows, so this polling is the memory guard
+    # that works on every OS (child killed -> MEMOUT).
+    try:
+        import psutil
+        child = psutil.Process(p.pid)
+    except Exception:
+        child = None
+    limit = mem_limit_mb * 1024 * 1024 if mem_limit_mb else None
+    deadline = time.perf_counter() + time_limit
+    res = None
+    while res is None:
+        left = deadline - time.perf_counter()
+        if left <= 0:
+            res = {"status": "TIMEOUT"}
+            p.terminate()                        # kill the child
+            break
+        if recv_end.poll(min(0.05, left)):
+            try:
+                res = recv_end.recv()
+            except EOFError:                     # child killed (out of memory)
+                res = {"status": "MEMOUT"}
+            break
+        if child is not None and limit:
+            try:
+                if child.memory_info().rss > limit:
+                    res = {"status": "MEMOUT"}
+                    p.terminate()
+            except Exception:
+                pass
     p.join()
     recv_end.close()
     return res

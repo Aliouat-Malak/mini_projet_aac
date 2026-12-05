@@ -1,0 +1,32 @@
+PS mini_projet_aac> python main.py --summary --out results_hard_subset.csv
+CPU: Intel64 Family 6 Model 154 Stepping 3, GenuineIntel | cores: 16 | RAM: 15.2 GB | OS: Windows-10-10.0.19045-SP0 | Python 3.13.12
+
+=== HARD ===
+backtracking n=100  TIMEOUT
+backtracking n=200  TIMEOUT
+backtracking n=500  TIMEOUT
+backtracking n=1000 TIMEOUT
+brute_force  n=100  TIMEOUT
+brute_force  n=200  TIMEOUT
+brute_force  n=500  TIMEOUT
+brute_force  n=1000 TIMEOUT
+divide_conquer n=100  MEMOUT
+divide_conquer n=200  MEMOUT
+divide_conquer n=500  MEMOUT
+divide_conquer n=1000 MEMOUT
+dp_numpy     n=100  mean=5.8532s  min=5.4221  max=6.3448
+dp_numpy     n=200  MEMOUT
+dp_numpy     n=500  MEMOUT
+dp_numpy     n=1000 MEMOUT
+dynamic_programming n=100  MEMOUT
+dynamic_programming n=200  MEMOUT
+dynamic_programming n=500  MEMOUT
+dynamic_programming n=1000 MEMOUT
+greedy       n=100  mean=0.0000s  min=0.0000  max=0.0000
+greedy       n=200  mean=0.0001s  min=0.0000  max=0.0001
+greedy       n=500  mean=0.0001s  min=0.0001  max=0.0002
+greedy       n=1000 mean=0.0003s  min=0.0002  max=0.0004
+
+Largest n solved:
+  hard   dp_numpy     n=100
+  hard   greedy       n=1000

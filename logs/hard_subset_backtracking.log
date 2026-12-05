@@ -1,0 +1,29 @@
+CPU: Intel64 Family 6 Model 154 Stepping 3, GenuineIntel | cores: 16 | RAM: 15.2 GB | OS: Windows-10-10.0.19045-SP0 | Python 3.13.12
+hard   n=100  seed=1 backtracking TIMEOUT  time=
+hard   n=100  seed=2 backtracking TIMEOUT  time=
+hard   n=100  seed=3 backtracking TIMEOUT  time=
+hard   n=100  seed=4 backtracking TIMEOUT  time=
+hard   n=100  seed=5 backtracking TIMEOUT  time=
+hard   n=200  seed=1 backtracking TIMEOUT  time=
+hard   n=200  seed=2 backtracking TIMEOUT  time=
+hard   n=200  seed=3 backtracking TIMEOUT  time=
+hard   n=200  seed=4 backtracking TIMEOUT  time=
+hard   n=200  seed=5 backtracking TIMEOUT  time=
+hard   n=500  seed=1 backtracking TIMEOUT  time=
+hard   n=500  seed=2 backtracking TIMEOUT  time=
+hard   n=500  seed=3 backtracking TIMEOUT  time=
+hard   n=500  seed=4 backtracking TIMEOUT  time=
+hard   n=500  seed=5 backtracking TIMEOUT  time=
+hard   n=1000 seed=1 backtracking TIMEOUT  time=
+hard   n=1000 seed=2 backtracking TIMEOUT  time=
+hard   n=1000 seed=3 backtracking TIMEOUT  time=
+hard   n=1000 seed=4 backtracking TIMEOUT  time=
+hard   n=1000 seed=5 backtracking TIMEOUT  time=
+
+results written to hard_parts/subset_backtracking.csv
+
+End-to-end runtime of main():
+  (a) instance generation      : 0.004675 s
+  (b) algorithm execution      : 120.036899 s
+  (c) verification and output  : 0.019664 s
+  total                        : 120.062457 s

@@ -1,0 +1,19 @@
+PS mini_projet_aac> python test_hard.py -v
+test_dp_numpy_real_hard_n100 (__main__.TestHardExactAgreement.test_dp_numpy_real_hard_n100) ... ok
+test_exponential_vs_dp_numpy (__main__.TestHardExactAgreement.test_exponential_vs_dp_numpy) ... ok
+test_python_dp_vs_dp_numpy (__main__.TestHardExactAgreement.test_python_dp_vs_dp_numpy) ... ok
+test_W_is_huge (__main__.TestHardGenerator.test_W_is_huge) ... ok
+test_n_limit (__main__.TestHardGenerator.test_n_limit) ... ok
+test_ranges_and_capacity (__main__.TestHardGenerator.test_ranges_and_capacity) ... ok
+test_reproducible (__main__.TestHardGenerator.test_reproducible) ... ok
+test_greedy_not_optimal_on_hard (__main__.TestHardGreedy.test_greedy_not_optimal_on_hard) ... ok
+test_valid_on_all_hard_sizes (__main__.TestHardGreedy.test_valid_on_all_hard_sizes) ... ok
+test_divide_conquer_stops (__main__.TestHardLimits.test_divide_conquer_stops) ... ok
+test_dp_numpy_memout_n1000 (__main__.TestHardLimits.test_dp_numpy_memout_n1000) ... ok
+test_exponential_timeout (__main__.TestHardLimits.test_exponential_timeout) ... ok
+test_python_dp_memout (__main__.TestHardLimits.test_python_dp_memout) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 20.102s
+
+OK

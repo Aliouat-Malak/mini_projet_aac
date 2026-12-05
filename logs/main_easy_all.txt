@@ -1,0 +1,15 @@
+PS mini_projet_aac> python main.py --level easy --n 20 --seed 1 --algo all
+CPU: Intel64 Family 6 Model 154 Stepping 3, GenuineIntel | cores: 16 | RAM: 15.2 GB | OS: Windows-10-10.0.19045-SP0 | Python 3.13.12
+level=easy n=20 seed=1 W=264
+brute_force: value=785 solution_size=12 time=0.260230s peak_mem=29.6MB verified=True
+backtracking: value=785 solution_size=12 time=0.194520s peak_mem=29.7MB verified=True
+divide_conquer: value=785 solution_size=12 time=0.002294s peak_mem=29.8MB verified=True
+greedy: value=785 solution_size=12 time=0.000006s peak_mem=29.9MB verified=True
+dynamic_programming: value=785 solution_size=12 time=0.000393s peak_mem=29.7MB verified=True
+dp_numpy: value=785 solution_size=12 time=0.000118s peak_mem=30.0MB verified=True
+
+End-to-end runtime of main():
+  (a) instance generation      : 0.000061 s
+  (b) algorithm execution      : 4.808954 s
+  (c) verification and output  : 0.000209 s
+  total                        : 4.809243 s

@@ -1,0 +1,29 @@
+CPU: Intel64 Family 6 Model 154 Stepping 3, GenuineIntel | cores: 16 | RAM: 15.2 GB | OS: Windows-10-10.0.19045-SP0 | Python 3.13.12
+hard   n=100  seed=1 greedy       OK       time=5.2e-05
+hard   n=100  seed=2 greedy       OK       time=3.1e-05
+hard   n=100  seed=3 greedy       OK       time=5.1e-05
+hard   n=100  seed=4 greedy       OK       time=3.1e-05
+hard   n=100  seed=5 greedy       OK       time=5.2e-05
+hard   n=200  seed=1 greedy       OK       time=0.000112
+hard   n=200  seed=2 greedy       OK       time=7.5e-05
+hard   n=200  seed=3 greedy       OK       time=0.00011
+hard   n=200  seed=4 greedy       OK       time=6.7e-05
+hard   n=200  seed=5 greedy       OK       time=0.000111
+hard   n=500  seed=1 greedy       OK       time=0.000336
+hard   n=500  seed=2 greedy       OK       time=0.000201
+hard   n=500  seed=3 greedy       OK       time=0.000196
+hard   n=500  seed=4 greedy       OK       time=0.000329
+hard   n=500  seed=5 greedy       OK       time=0.000307
+hard   n=1000 seed=1 greedy       OK       time=0.000438
+hard   n=1000 seed=2 greedy       OK       time=0.000665
+hard   n=1000 seed=3 greedy       OK       time=0.000777
+hard   n=1000 seed=4 greedy       OK       time=0.000414
+hard   n=1000 seed=5 greedy       OK       time=0.000684
+
+results written to hard_parts/strong_greedy.csv
+
+End-to-end runtime of main():
+  (a) instance generation      : 0.008630 s
+  (b) algorithm execution      : 13.907307 s
+  (c) verification and output  : 0.004662 s
+  total                        : 13.924383 s

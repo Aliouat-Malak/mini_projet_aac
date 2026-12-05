@@ -1,0 +1,2 @@
+PS mini_projet_aac> python test_knapsack.py
+all tests passed

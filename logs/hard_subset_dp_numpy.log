@@ -1,0 +1,29 @@
+CPU: Intel64 Family 6 Model 154 Stepping 3, GenuineIntel | cores: 16 | RAM: 15.2 GB | OS: Windows-10-10.0.19045-SP0 | Python 3.13.12
+hard   n=100  seed=1 dp_numpy     OK       time=5.841279
+hard   n=100  seed=2 dp_numpy     OK       time=6.34484
+hard   n=100  seed=3 dp_numpy     OK       time=6.207463
+hard   n=100  seed=4 dp_numpy     OK       time=5.450305
+hard   n=100  seed=5 dp_numpy     OK       time=5.422061
+hard   n=200  seed=1 dp_numpy     MEMOUT   time=
+hard   n=200  seed=2 dp_numpy     MEMOUT   time=
+hard   n=200  seed=3 dp_numpy     MEMOUT   time=
+hard   n=200  seed=4 dp_numpy     MEMOUT   time=
+hard   n=200  seed=5 dp_numpy     MEMOUT   time=
+hard   n=500  seed=1 dp_numpy     MEMOUT   time=
+hard   n=500  seed=2 dp_numpy     MEMOUT   time=
+hard   n=500  seed=3 dp_numpy     MEMOUT   time=
+hard   n=500  seed=4 dp_numpy     MEMOUT   time=
+hard   n=500  seed=5 dp_numpy     MEMOUT   time=
+hard   n=1000 seed=1 dp_numpy     MEMOUT   time=
+hard   n=1000 seed=2 dp_numpy     MEMOUT   time=
+hard   n=1000 seed=3 dp_numpy     MEMOUT   time=
+hard   n=1000 seed=4 dp_numpy     MEMOUT   time=
+hard   n=1000 seed=5 dp_numpy     MEMOUT   time=
+
+results written to hard_parts/subset_dp_numpy.csv
+
+End-to-end runtime of main():
+  (a) instance generation      : 0.005084 s
+  (b) algorithm execution      : 33.114104 s
+  (c) verification and output  : 0.019724 s
+  total                        : 33.140493 s

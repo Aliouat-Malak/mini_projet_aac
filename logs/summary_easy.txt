@@ -1,0 +1,36 @@
+PS mini_projet_aac> python main.py --summary --out results_easy.csv
+CPU: Intel64 Family 6 Model 154 Stepping 3, GenuineIntel | cores: 16 | RAM: 15.2 GB | OS: Windows-10-10.0.19045-SP0 | Python 3.13.12
+
+=== EASY ===
+backtracking n=10   mean=0.0003s  min=0.0002  max=0.0008
+backtracking n=15   mean=0.0098s  min=0.0071  max=0.0140
+backtracking n=20   mean=0.3304s  min=0.2866  max=0.4481
+backtracking n=25   mean=10.1535s  min=9.3357  max=11.0869
+backtracking n=30   mean=352.2932s  min=282.4808  max=554.6767
+brute_force  n=10   mean=0.0003s  min=0.0003  max=0.0006
+brute_force  n=15   mean=0.0107s  min=0.0093  max=0.0128
+brute_force  n=20   mean=0.3957s  min=0.3527  max=0.4642
+brute_force  n=25   mean=12.5289s  min=11.1613  max=13.5255
+brute_force  n=30   mean=547.7645s  min=358.8484  max=1131.9841
+divide_conquer n=10   mean=0.0001s  min=0.0001  max=0.0001
+divide_conquer n=15   mean=0.0005s  min=0.0004  max=0.0007
+divide_conquer n=20   mean=0.0032s  min=0.0027  max=0.0054
+divide_conquer n=25   mean=0.0222s  min=0.0201  max=0.0251
+divide_conquer n=30   mean=0.1909s  min=0.1382  max=0.2573
+dynamic_programming n=10   mean=0.0001s  min=0.0001  max=0.0001
+dynamic_programming n=15   mean=0.0002s  min=0.0002  max=0.0003
+dynamic_programming n=20   mean=0.0004s  min=0.0004  max=0.0005
+dynamic_programming n=25   mean=0.0007s  min=0.0006  max=0.0007
+dynamic_programming n=30   mean=0.0030s  min=0.0010  max=0.0105
+greedy       n=10   mean=0.0000s  min=0.0000  max=0.0000
+greedy       n=15   mean=0.0000s  min=0.0000  max=0.0000
+greedy       n=20   mean=0.0000s  min=0.0000  max=0.0000
+greedy       n=25   mean=0.0000s  min=0.0000  max=0.0000
+greedy       n=30   mean=0.0000s  min=0.0000  max=0.0000
+
+Largest n solved:
+  easy   backtracking n=30
+  easy   brute_force  n=30
+  easy   divide_conquer n=30
+  easy   dynamic_programming n=30
+  easy   greedy       n=30
