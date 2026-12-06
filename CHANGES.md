@@ -33,7 +33,7 @@ Each change is linked to a requirement of the final assignment
 | `run_all.py` | full benchmark with the assignment protocol (1800 s, memory guard, 5 seeds, both Hard types) run in parallel under a global memory budget → `results.csv` |
 | `test_hard.py` | 15 tests of the Hard phase of every algorithm (≈ 20 s) |
 | `dp_vs_W.py` | DP runtime vs W at fixed n = 50 (required plot) → `results_dp_vs_W.csv` |
-| `analysis.py`, `build_report.py`, `capture.py` | tables, figures, console captures, report |
+| `analysis.py` | tables and figures (`report/figures/`) |
 | `CHANGES.md` | this file |
 
 ## Removed from the repository
@@ -43,6 +43,7 @@ Each change is linked to a requirement of the final assignment
 | `dp_numpy.py`, `run_hard.py`, `results_hard_strong.csv`, `results_hard_subset.csv` | first Hard attempt: a NumPy DP and a 120 s limit instead of 1800 s. It did not follow the protocol and made Hard look as easy as Easy |
 | `test_results.csv`, `runtime_vs_n.png` | outputs of the very first version of the code, replaced by `results.csv` and `report/figures/` |
 | `logs/hard_*.log`, old captures, old report | belonged to the 120 s run above |
+| `build_report.py`, `capture.py`, `finish.py`, `report/*.html`, `report/captures/`, `logs/*.txt` | tools used only to produce the PDF; the deliverable is the PDF report itself (section 8 asks for code, `results.csv`, the plots and the report) |
 
 `results_easy.csv` and `results_medium.csv` are kept unchanged as the raw source of
 the brute-force rows (its code did not change); everything else is re-measured in `results.csv`.

@@ -5,7 +5,7 @@ greedy, dynamic programming) and the variants required by the assignment
 (`greedy_best_item`, value-only DP and DP with item reconstruction), compared on
 Easy / Medium / Hard instances with a 30-minute limit and a memory guard.
 
-- Report: `report/Rapport_Knapsack_AAC.pdf` (main report) and `report/Annexe_Knapsack_AAC.pdf` (all console captures, source code, list of changes)
+- Report: `report/Rapport_Knapsack_AAC.pdf` (main report) and `report/Annexe_Knapsack_AAC.pdf` (console outputs, source code, list of changes)
 - Results: `results.csv` (every run), `results_dp_vs_W.csv` (DP vs W)
 - What changed and why: `CHANGES.md`
 
@@ -48,20 +48,11 @@ python test_knapsack.py     # correctness of every algorithm (session tests)
 python test_hard.py -v      # 15 Hard-level tests, ~20 s
 ```
 
-## After the benchmark: one command
+## Plots
 ```
-python finish.py            # DP-vs-W, captures, figures and both PDFs (~45 min)
-python finish.py --pdf      # only rebuild figures + PDFs
+python analysis.py          # tables + figures from results.csv -> report/figures/*.png
+python dp_vs_W.py           # DP runtime vs W at n = 50 -> results_dp_vs_W.csv
 ```
-
-## Report
-```
-python analysis.py          # tables + figures -> report/figures, report/data.json
-python build_report.py      # report/rapport.html and report/annexe.html
-```
-Print both HTML files to PDF (e.g. `msedge --headless --print-to-pdf=... file.html`).
-`python capture.py NAME script.py args` saves the console output of a command as
-`report/captures/NAME.png` and `logs/NAME.txt`.
 
 ## Files
 | file | role |
@@ -75,5 +66,5 @@ Print both HTML files to PDF (e.g. `msedge --headless --print-to-pdf=... file.ht
 | benchmark.py, run_all.py | benchmark -> CSV |
 | main.py, knapsack.py | command line |
 | report.py | `--summary` / `--plot` |
-| analysis.py, build_report.py, capture.py | report |
+| analysis.py | tables and plots (report/figures) |
 | results_easy.csv, results_medium.csv | first Easy/Medium run (source of the brute-force rows) |
