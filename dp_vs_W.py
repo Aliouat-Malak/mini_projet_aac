@@ -8,8 +8,8 @@ from runner import run_with_timeout
 from verify import verify_solution
 
 N = 50
-KS = [50, 200, 1000, 5000, 20000, 100000, 500000, 1000000]
-ALGOS = ["dynamic_programming", "dp_numpy"]
+KS = [50, 200, 1000, 5000, 20000, 100000, 300000, 1000000]
+ALGOS = ["dynamic_prog", "dynamic_prog_items"]
 
 
 def make(n, K, seed):
@@ -30,15 +30,15 @@ if __name__ == "__main__":
                     rows.append({"algorithm": a, "K": K, "seed": seed, "W": W,
                                  "time_s": "", "peak_mem_mb": "", "status": "SKIP"})
                     continue
-                r = run_with_timeout(a, w, v, W, 120, 1024)
+                r = run_with_timeout(a, w, v, W, 1800, 1536)
                 row = {"algorithm": a, "K": K, "seed": seed, "W": W,
                        "time_s": round(r.get("time", 0), 6) if r["status"] == "OK" else "",
                        "peak_mem_mb": round(r["peak_mem_mb"], 1) if r["status"] == "OK" else "",
                        "status": r["status"]}
-                if r["status"] == "OK":
+                if r["status"] != "OK":
+                    dead.add(a)                  # larger W: recorded as SKIP
+                elif r["items"] is not None:     # value-only DP has no items
                     assert verify_solution(w, v, W, r["value"], r["items"])
-                else:
-                    dead.add(a)
                 rows.append(row)
                 print(f"K={K:<8d} W={W:<10d} {a:20s} {row['status']:8s} {row['time_s']}", flush=True)
     with open("results_dp_vs_W.csv", "w", newline="") as f:

@@ -38,7 +38,8 @@ def main():
                     help="algorithm name or 'all'")
     ap.add_argument("--time-limit", type=float, default=1800.0,
                     help="seconds per run (default 1800 = 30 min)")
-    ap.add_argument("--mem-limit-mb", type=int, default=2048)
+    ap.add_argument("--mem-limit-mb", type=int, default=1536,
+                    help="memory guard in MB (MEMOUT above it)")
     ap.add_argument("--hard-type", choices=["strong", "subset"],
                     default="strong")
     ap.add_argument("--benchmark", action="store_true",
@@ -90,7 +91,7 @@ def main():
             if res["status"] == "OK":
                 ok = verify_solution(w, v, W, res["value"], res["items"])
                 print(f"{algo}: value={res['value']} "
-                      f"solution_size={len(res['items'])} "
+                      f"solution_size={'-' if res['items'] is None else len(res['items'])} "
                       f"time={res['time']:.6f}s "
                       f"peak_mem={res['peak_mem_mb']:.1f}MB verified={ok}")
             else:

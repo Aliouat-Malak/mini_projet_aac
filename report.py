@@ -4,8 +4,14 @@ import statistics
 
 
 def _load(csv_path):
+    """Rows of the CSV; the Hard level is split by instance type
+    (level 'hard/strong' or 'hard/subset') so the two are never mixed."""
     with open(csv_path) as f:
-        return list(csv.DictReader(f))
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        if r["level"] == "hard" and r.get("hard_type"):
+            r["level"] = "hard/" + r["hard_type"]
+    return rows
 
 
 def summarize(csv_path):
@@ -17,7 +23,7 @@ def summarize(csv_path):
         groups.setdefault((r["level"], r["algorithm"], int(r["n"])),
                           []).append(r)
     largest = {}
-    for level in ("easy", "medium", "hard"):
+    for level in ("easy", "medium", "hard", "hard/strong", "hard/subset"):
         keys = sorted(k for k in groups if k[0] == level)
         if not keys:
             continue
@@ -29,13 +35,13 @@ def summarize(csv_path):
             if bad:
                 cell = bad[0]
             else:
-                cell = (f"mean={statistics.mean(ok):.4f}s  "
-                        f"min={min(ok):.4f}  max={max(ok):.4f}")
+                cell = (f"mean={statistics.mean(ok):.3g}s  "
+                        f"min={min(ok):.3g}  max={max(ok):.3g}")
                 largest[(level, algo)] = n
-            print(f"{algo:12s} n={n:<4d} {cell}")
+            print(f"{algo:18s} n={n:<4d} {cell}")
     print("\nLargest n solved:")
     for (level, algo), n in sorted(largest.items()):
-        print(f"  {level:6s} {algo:12s} n={n}")
+        print(f"  {level:11s} {algo:18s} n={n}")
 
 
 def plot_results(csv_path, out_png="runtime_vs_n.png"):
@@ -45,7 +51,7 @@ def plot_results(csv_path, out_png="runtime_vs_n.png"):
     import matplotlib.pyplot as plt
 
     rows = _load(csv_path)
-    levels = [lv for lv in ("easy", "medium", "hard")
+    levels = [lv for lv in ("easy", "medium", "hard", "hard/strong", "hard/subset")
               if any(r["level"] == lv for r in rows)]
     fig, axes = plt.subplots(1, len(levels), figsize=(5 * len(levels), 4),
                              squeeze=False)

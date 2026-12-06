@@ -1,97 +1,60 @@
+"""Divide & conquer (meet in the middle) for 0/1 Knapsack.
 
-from bisect import bisect_right
+1. Split the items in two halves.
+2. Generate the subset sums of each half INCREMENTALLY: start from the empty
+   subset and, for every item, add a copy of the current list shifted by
+   (w_i, v_i). Each new subset costs O(1). Subsets heavier than W are dropped.
+3. Sort the right half by weight and REMOVE DOMINATED PAIRS (a pair is
+   dominated if another one is lighter or equal and at least as valuable).
+   What is left has strictly increasing weight AND value.
+4. Combine with TWO POINTERS: left subsets in increasing weight, a pointer
+   that moves down the right list while the right weight does not fit.
+Time O(n * 2^(n/2)), memory O(2^(n/2)). Returns (best_value, chosen_items).
+"""
+
+
+def _subset_sums(weights, values, offset, W):
+    """All subsets of one half with weight <= W, as 3 parallel lists."""
+    sw, sv, sm = [0], [0], [0]
+    for j in range(len(weights)):
+        w, v, bit = weights[j], values[j], 1 << (offset + j)
+        for k in range(len(sw)):              # only the subsets built so far
+            nw = sw[k] + w
+            if nw <= W:
+                sw.append(nw)
+                sv.append(sv[k] + v)
+                sm.append(sm[k] | bit)
+    return sw, sv, sm
 
 
 def divide_conquer(weights, values, capacity):
     n = len(weights)
     mid = n // 2
+    lw, lv, lm = _subset_sums(weights[:mid], values[:mid], 0, capacity)
+    rw, rv, rm = _subset_sums(weights[mid:], values[mid:], mid, capacity)
 
-    left_weights = weights[:mid]
-    left_values = values[:mid]
+    # sort the right half by weight (heavier-equal first by value desc)
+    order = sorted(range(len(rw)), key=lambda k: (rw[k], -rv[k]))
+    pw, pv, pm = [], [], []                   # non-dominated pairs
+    for k in order:
+        if not pv or rv[k] > pv[-1]:          # strictly better value
+            if pw and rw[k] == pw[-1]:        # same weight, better value
+                pw.pop(); pv.pop(); pm.pop()
+            pw.append(rw[k]); pv.append(rv[k]); pm.append(rm[k])
+    del rw, rv, rm, order
 
-    right_weights = weights[mid:]
-    right_values = values[mid:]
+    # two pointers: left in increasing weight, j moves down the right list
+    best_value, best_mask = 0, 0
+    j = len(pw) - 1
+    for k in sorted(range(len(lw)), key=lambda k: lw[k]):
+        rest = capacity - lw[k]
+        while j >= 0 and pw[j] > rest:
+            j -= 1
+        if j < 0:
+            break                              # heavier left subsets fit nothing
+        total = lv[k] + pv[j]
+        if total > best_value:
+            best_value, best_mask = total, lm[k] | pm[j]
 
-    # Generate all subsets of the right half
-    right_subsets = []
-
-    for mask in range(1 << len(right_weights)):
-        total_weight = 0
-        total_value = 0
-
-        for j in range(len(right_weights)):
-            if (mask >> j) & 1:
-                total_weight += right_weights[j]
-                total_value += right_values[j]
-
-        if total_weight <= capacity:
-            right_subsets.append(
-                (total_weight, total_value, mask)
-            )
-
-    # Sort right subsets by weight
-    right_subsets.sort(key=lambda x: x[0])
-
-    # Build prefix best values and corresponding masks
-    right_sorted_weights = []
-    prefix_values = []
-    prefix_masks = []
-
-    best_value_right = -1
-    best_mask_right = 0
-
-    for weight, value, mask in right_subsets:
-        right_sorted_weights.append(weight)
-
-        if value > best_value_right:
-            best_value_right = value
-            best_mask_right = mask
-
-        prefix_values.append(best_value_right)
-        prefix_masks.append(best_mask_right)
-
-    # Try every subset of the left half
-    best_value = 0
-    best_left_mask = 0
-    best_right_mask = 0
-
-    for mask in range(1 << len(left_weights)):
-        total_weight = 0
-        total_value = 0
-
-        for j in range(len(left_weights)):
-            if (mask >> j) & 1:
-                total_weight += left_weights[j]
-                total_value += left_values[j]
-
-        remaining_capacity = capacity - total_weight
-
-        if remaining_capacity < 0:
-            continue
-
-        # Find the best right subset that fits
-        pos = bisect_right(
-            right_sorted_weights,
-            remaining_capacity
-        ) - 1
-
-        if pos >= 0:
-            candidate_value = total_value + prefix_values[pos]
-
-            if candidate_value > best_value:
-                best_value = candidate_value
-                best_left_mask = mask
-                best_right_mask = prefix_masks[pos]
-
-    # Reconstruct selected item indices
-    items = []
-
-    for j in range(len(left_weights)):
-        if (best_left_mask >> j) & 1:
-            items.append(j)
-
-    for j in range(len(right_weights)):
-        if (best_right_mask >> j) & 1:
-            items.append(mid + j)
-
+    items = [i for i in range(n) if (best_mask >> i) & 1]
     return best_value, items

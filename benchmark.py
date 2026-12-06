@@ -26,7 +26,7 @@ def run_benchmark(algos, levels, seeds, time_limit, mem_limit_mb, out_csv,
 
             for old_row in reader:
                 algo = old_row["algorithm"]
-                level = old_row["level"]
+                level = old_row["level"] + "/" + (old_row.get("hard_type") or "")
                 n_old = int(old_row["n"])
                 seed_old = int(old_row["seed"])
 
@@ -43,7 +43,7 @@ def run_benchmark(algos, levels, seeds, time_limit, mem_limit_mb, out_csv,
     with open(out_csv, "a", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=CSV_FIELDS)
         if not file_exists:
-          wr.writeheader()
+            wr.writeheader()
         for level in levels:
             for n in BENCH_NS[level]:
                 if max_n is not None and n > max_n:
@@ -59,11 +59,12 @@ def run_benchmark(algos, levels, seeds, time_limit, mem_limit_mb, out_csv,
                                "solution_size": "", "time_s": "",
                                "peak_mem_mb": "", "status": "", "verified": ""}
                         
-                        row_key = (algo, level, n, seed)
+                        row["hard_type"] = hard_type if level == "hard" else ""
+                        row_key = (algo, level + "/" + row["hard_type"], n, seed)
 
                         if row_key in existing_rows:
                           continue
-                        key = (algo, level)
+                        key = (algo, level + "/" + row["hard_type"])
                         if key in skip and n >= skip[key][0]:
                             row["status"] = skip[key][1]       # not run
                         else:
@@ -75,7 +76,7 @@ def run_benchmark(algos, levels, seeds, time_limit, mem_limit_mb, out_csv,
                             if res["status"] == "OK":
                                 t0 = time.perf_counter()
                                 row["best_value"] = res["value"]
-                                row["solution_size"] = len(res["items"])
+                                row["solution_size"] = "" if res["items"] is None else len(res["items"])
                                 row["time_s"] = round(res["time"], 6)
                                 row["peak_mem_mb"] = round(res["peak_mem_mb"], 1)
                                 row["verified"] = verify_solution(

@@ -7,7 +7,8 @@ from verify import verify_solution
 from backtracking import backtracking
 from divide_conquer import divide_conquer
 from greedy import greedy
-from dynamic_programming import dynamic_programming
+from dynamic_programming import dynamic_prog, dynamic_prog_items
+from greedy import greedy_best_item
 
 assert brute_force([2, 3, 4], [3, 4, 5], 5) == (7, [0, 1])
 assert generate(10, "easy", 7) == generate(10, "easy", 7)
@@ -86,17 +87,27 @@ assert verify_solution(weights, values, capacity, *result)
 assert brute_force(weights, values, capacity)[0] == 220# 6) Dynamic Programming tests
 
 # Simple example
-result = dynamic_programming([2, 3, 4], [3, 4, 5], 5)
+result = dynamic_prog_items([2, 3, 4], [3, 4, 5], 5)
 
-assert result[0] == 7
+assert result == (7, [0, 1])
 assert verify_solution([2, 3, 4], [3, 4, 5], 5, *result)
+assert dynamic_prog([2, 3, 4], [3, 4, 5], 5) == (7, None)
+
+# greedy variant: max(greedy, best single item)
+assert greedy([1, 10], [2, 10], 10)[0] == 2          # ratio 2 first, then 10 no longer fits
+assert greedy_best_item([1, 10], [2, 10], 10) == (10, [1])
 
 # Compare DP with Brute Force on random instances
 for seed in range(100):
     w, v, W = generate(10, "easy", seed)
 
-    result_dp = dynamic_programming(w, v, W)
+    result_dp = dynamic_prog_items(w, v, W)
     result_bf = brute_force(w, v, W)
 
-    assert result_dp[0] == result_bf[0]
+    assert result_dp[0] == result_bf[0] == dynamic_prog(w, v, W)[0]
     assert verify_solution(w, v, W, *result_dp)
+    assert backtracking(w, v, W)[0] == result_bf[0]
+    assert verify_solution(w, v, W, *divide_conquer(w, v, W))
+    assert greedy_best_item(w, v, W)[0] >= greedy(w, v, W)[0]
+
+print("all tests passed (including DP, greedy and backtracking checks)")

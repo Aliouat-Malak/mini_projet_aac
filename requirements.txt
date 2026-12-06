@@ -1,0 +1,3 @@
+psutil      # memory guard on every OS (MEMOUT) and peak memory
+matplotlib  # figures (analysis.py, report.py)
+pypdf       # optional: page count of the PDF report

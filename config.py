@@ -26,4 +26,5 @@ CSV_FIELDS = ["algorithm",
                 "time_s",
                 "peak_mem_mb",
                 "status",
-                "verified"]
+                "verified",
+                "hard_type"]

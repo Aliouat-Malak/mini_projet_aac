@@ -1,0 +1,10 @@
+PS mini_projet_aac> python knapsack.py --level hard --n 100 --seed 1 --algo dynamic_prog --hard-type strong
+CPU: Intel64 Family 6 Model 154 Stepping 3, GenuineIntel | cores: 16 | RAM: 15.2 GB | OS: Windows-10-10.0.19045-SP0 | Python 3.13.12
+level=hard n=100 seed=1 W=27122328
+dynamic_prog: value=27191328 solution_size=- time=291.049522s peak_mem=224.2MB verified=value-only
+
+End-to-end runtime of main():
+  (a) instance generation      : 0.000064 s
+  (b) algorithm execution      : 291.238108 s
+  (c) verification and output  : 0.000017 s
+  total                        : 291.238196 s
