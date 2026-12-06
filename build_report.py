@@ -236,7 +236,7 @@ A(f"<!DOCTYPE html><html><head><meta charset='utf-8'><title>Rapport - 0/1 Knapsa
 # ===================================================================== page 1
 A(f"""<h1>The 0/1 Knapsack Problem — Algorithms, Complexity and Experiments</h1>
 {"<div class='draft'>DRAFT — the 30-minute benchmark is still running. Every value not measured yet is marked <span class='pend'>[pending]</span>; the final version replaces them automatically.</div>" if DRAFT else ""}
-<p style='color:#555;margin-top:0'>Advanced Algorithms and Complexity — Malak Aliouat — Python 3.13 — code:
+<p style='color:#555;margin-top:0'>Advanced Algorithms and Complexity — <b>KETTAB Aya Tesnim</b> &amp; <b>ALIOUAT Malak</b> — Group G1 — Python 3.13 — code:
 <code>github.com/Aliouat-Malak/mini_projet_aac</code> (entry point <code>knapsack.py</code>, results in <code>results.csv</code>)</p>
 <div class='box key'><b>Main finding.</b> The three levels are not equally hard, and the measurements show why. On <b>Easy</b> every algorithm
 finishes and all exact ones agree. On <b>Medium</b> the exponential algorithms stop at n = 30–40 while DP and greedy dominate.
@@ -391,7 +391,7 @@ open("report/rapport.html", "w", encoding="utf-8").write("\n".join(H))
 
 # ===================================================================== annex
 X = [f"<!DOCTYPE html><html><head><meta charset='utf-8'><title>Annexe - captures</title><style>{css}</style></head><body>",
-     "<h1>Annex — console captures and source code</h1><p>Every capture is produced by <code>capture.py</code>, which runs the command and renders its exact console output.</p>"]
+     "<h1>Annex — console captures and source code</h1><p style='color:#555;margin-top:0'>0/1 Knapsack mini-project — <b>KETTAB Aya Tesnim</b> &amp; <b>ALIOUAT Malak</b> — Group G1</p><p>Every capture is produced by <code>capture.py</code>, which runs the command and renders its exact console output.</p>"]
 order = ["test_knapsack", "test_hard", "main_easy_all", "main_medium_dp", "main_hard_dp", "main_hard_dp_items",
          "main_hard_greedy", "summary", "run_all_easy", "run_all_medium", "run_all_hard", "dp_vs_W"]
 k = 1
